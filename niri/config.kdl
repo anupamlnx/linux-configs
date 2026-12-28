@@ -1,0 +1,473 @@
+// =====================================================================
+// Niri Configuration (KDL Format)
+// Organized & Customized for Fedora
+// Docs: https://niri-wm.github.io/niri/Configuration:-Introduction
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// 1. CURSOR & APPEARANCE
+// ---------------------------------------------------------------------
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 24
+}
+
+// Client-side decorations (titlebar) off korar jonno
+// (Kitty/Firefox er jonno oder nijer config thekeo off korte hoy)
+prefer-no-csd
+
+hotkey-overlay {
+    // skip-at-startup
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+// screenshot-path null
+environment {
+    QT_QPA_PLATFORM "wayland"
+    QT_QPA_PLATFORMTHEME "qt6ct"
+}
+
+// ---------------------------------------------------------------------
+// 2. AUTOSTART (Startup Programs & Daemons)
+// ---------------------------------------------------------------------
+//spawn-at-startup "waybar"
+spawn-at-startup "noctalia"
+// GNOME Keyring (Fedora te SSH, VS Code, browser password ইত্যাদির jonno)
+spawn-sh-at-startup "/usr/bin/gnome-keyring-daemon --start --components=secrets,ssh,pkcs11"
+
+// GTK / System font: Google Noto Sans & Cursor
+spawn-sh-at-startup "gsettings set org.gnome.desktop.interface font-name 'Noto Sans 10'"
+spawn-sh-at-startup "gsettings set org.gnome.desktop.interface document-font-name 'Noto Sans 10'"
+spawn-sh-at-startup "gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'"
+// Default Dark Mode (Chrome, GTK apps, portals er jonno)
+spawn-sh-at-startup "gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'"
+spawn-sh-at-startup "gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'"
+// Default example:
+// spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
+
+
+// ---------------------------------------------------------------------
+// 3. INPUT (Keyboard, Touchpad, Mouse & Focus)
+// ---------------------------------------------------------------------
+input {
+    keyboard {
+        xkb {
+            // layout "us,ru"
+            // options "compose:ralt,ctrl:nocaps"
+        }
+        numlock
+    }
+
+    touchpad {
+        // off
+        tap
+        // dwt
+        // dwtp
+        // drag false
+        // drag-lock
+        natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // pinch-sensitivity 1.0
+        // scroll-method "two-finger"
+        // disabled-on-external-mouse
+    }
+
+    mouse {
+        // off
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "no-scroll"
+    }
+
+    trackpoint {
+        // off
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "on-button-down"
+        // scroll-button 273
+        // scroll-button-lock
+        // middle-emulation
+    }
+
+    // warp-mouse-to-focus
+
+    // Mouse hover korlei window focus hobe
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+
+// ---------------------------------------------------------------------
+// 4. DISPLAY / OUTPUTS
+// ---------------------------------------------------------------------
+// Monitor er naam jante terminal e chalao: niri msg outputs
+// Remember to uncomment the node by removing "/-"!
+output "HDMI-A-1" {
+    // off
+    mode "1920x1080@100.000"
+    scale 1
+    transform "normal"
+}
+
+
+// ---------------------------------------------------------------------
+// 5. LAYOUT (Gaps, Borders / Focus Ring & Shadows)
+// ---------------------------------------------------------------------
+layout {
+    // Niri er default gap
+    gaps 16
+
+    center-focused-column "on-overflow"
+    always-center-single-column
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        // fixed 1920
+    }
+
+    // preset-window-heights { }
+
+    default-column-width { proportion 0.5; }
+    // default-column-width {}
+
+    // Focus Ring (Hyprland er moto thickness & beguni/purple color)
+    focus-ring {
+        // off
+        width 3
+        // Default active color: active-color "#7fc8ff"
+        active-color "#9b59b6"
+        inactive-color "#505050"
+        // active-gradient from="#80c8ff" to="#c7ff7f" angle=45
+        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+    }
+
+    // Border off rakha hoyeche karon focus-ring active ache
+    border {
+        off
+        // on
+        width 2
+        // Default width & color:
+        // width 4
+        // active-color "#ffc87f"
+        active-color "#9b59b6"
+        inactive-color "#505050"
+        urgent-color "#9b0000"
+        // active-gradient from="#e5989b" to="#ffb4a2" angle=45 relative-to="workspace-view" in="oklch longer hue"
+        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+    }
+
+    shadow {
+        // on
+        // draw-behind-window true
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#0007"
+    }
+
+    struts {
+        // left 64
+        // right 64
+        // top 64
+        // bottom 64
+    }
+}
+
+
+// ---------------------------------------------------------------------
+// 6. ANIMATIONS
+// ---------------------------------------------------------------------
+animations {
+    // off
+    // slowdown 3.0
+}
+
+
+// ---------------------------------------------------------------------
+// 7. WINDOW RULES (Rounded Corners & Floating Apps)
+// ---------------------------------------------------------------------
+
+// Shob window te halka rounded corners
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+// Dolphin & GNOME Files (Nautilus) floating window hishebe majhkhane open hobe
+// (Resize kora jabe ebong Mod+F ba onnano niri keybind kaj korbe)
+window-rule {
+    match app-id=r#"^org\.kde\.dolphin$"#
+    match app-id=r#"^org\.gnome\.Nautilus$"#
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 650; }
+}
+
+// Work around WezTerm's initial configure bug
+window-rule {
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+// Open the Firefox picture-in-picture player as floating by default.
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Default example: block out two password managers from screen capture.
+/-window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+    block-out-from "screen-capture"
+    // block-out-from "screencast"
+    // block-out-from "screencast" kind="hide"
+}
+
+// Default example: enable rounded corners for all windows (commented out since active above)
+/-window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+
+// ---------------------------------------------------------------------
+// 8. KEYBINDS
+// ---------------------------------------------------------------------
+binds {
+    // --- Help & System ---
+    Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+Shift+E { quit; }
+    Ctrl+Alt+Delete { quit; }
+    Mod+Shift+P { power-off-monitors; }
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // --- App Launchers & Toggles ---
+    // Default terminal: Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+    // Default launcher: Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+
+    // Rofi toggle (Super + Space)
+    Mod+Space hotkey-overlay-title="Toggle Launcher: rofi" { spawn-sh "pkill rofi || rofi -show drun"; }
+
+    // File Manager toggle (Super + E)
+    // Default hishebe GNOME Files (nautilus) dewa ache; Dolphin chaile nicher line ta uncomment kore uporer ta comment koro:
+    Mod+E hotkey-overlay-title="Toggle File Manager" { spawn-sh "pkill -x nautilus || nautilus"; }
+    // Mod+E hotkey-overlay-title="Toggle File Manager: dolphin" { spawn-sh "pkill -x dolphin || dolphin"; }
+
+    // --- Audio & Media (PipeWire / WirePlumber / Playerctl) ---
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+    XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioPause       allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
+    XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
+
+    // --- Brightness & Touchpad ---
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+    // (Default line - tomar Niri version e support kore na tai comment out kora holo)
+    // XF86TouchpadToggle repeat=false { toggle-touchpad; }
+
+    // --- Overview ---
+    // (Default block - tomar Niri version e bare "Mod { release ... }" support kore na tai comment out kora holo)
+    // Mod {
+    //     release { toggle-overview; }
+    // }
+    Mod+O repeat=false { toggle-overview; }
+
+    // Default example:
+    // Alt+Shift {
+    //     press   { spawn "notify-send" "Enable push-to-talk!"; }
+    //     release { spawn "notify-send" "Disable push-to-talk!"; }
+    // }
+
+    // --- Window Close & Focus ---
+    Mod+Q repeat=false { close-window; }
+    Alt+F4 repeat=false { close-window; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-down; }
+    Mod+Up    { focus-window-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-down; }
+    Mod+K     { focus-window-up; }
+    Mod+L     { focus-column-right; }
+
+    // --- Move Windows / Columns ---
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Down  { move-window-down; }
+    Mod+Ctrl+Up    { move-window-up; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+H     { move-column-left; }
+    Mod+Ctrl+J     { move-window-down; }
+    Mod+Ctrl+K     { move-window-up; }
+    Mod+Ctrl+L     { move-column-right; }
+
+    // Alternative commands:
+    // Mod+J     { focus-window-or-workspace-down; }
+    // Mod+K     { focus-window-or-workspace-up; }
+    // Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
+    // Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End  { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End  { move-column-to-last; }
+
+    // --- Monitors ---
+    Mod+Shift+Left  { focus-monitor-left; }
+    Mod+Shift+Down  { focus-monitor-down; }
+    Mod+Shift+Up    { focus-monitor-up; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+H     { focus-monitor-left; }
+    Mod+Shift+J     { focus-monitor-down; }
+    Mod+Shift+K     { focus-monitor-up; }
+    Mod+Shift+L     { focus-monitor-right; }
+
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+
+    // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
+
+    // --- Workspaces Navigation & Moving ---
+    Mod+Page_Down      { focus-workspace-down; }
+    Mod+Page_Up        { focus-workspace-up; }
+    Mod+U              { focus-workspace-down; }
+    Mod+I              { focus-workspace-up; }
+    Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
+    Mod+Ctrl+U         { move-column-to-workspace-down; }
+    Mod+Ctrl+I         { move-column-to-workspace-up; }
+
+    // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
+
+    // (Default lines - tomar Niri version e support kore na tai comment out kora holo)
+    // Mod+Ctrl+Shift+Page_Down { move-column-to-new-workspace-below; }
+    // Mod+Ctrl+Shift+Page_Up   { move-column-to-new-workspace-above; }
+    // Mod+Ctrl+Shift+U         { move-column-to-new-workspace-below; }
+    // Mod+Ctrl+Shift+I         { move-column-to-new-workspace-above; }
+
+    Mod+Shift+Page_Down { move-workspace-down; }
+    Mod+Shift+Page_Up   { move-workspace-up; }
+    Mod+Shift+U         { move-workspace-down; }
+    Mod+Shift+I         { move-workspace-up; }
+
+    Super+Shift+Alt+Left  { move-workspace-to-monitor-left; }
+    Super+Shift+Alt+Down  { move-workspace-to-monitor-down; }
+    Super+Shift+Alt+Up    { move-workspace-to-monitor-up; }
+    Super+Shift+Alt+Right { move-workspace-to-monitor-right; }
+    Super+Shift+Alt+H     { move-workspace-to-monitor-left; }
+    Super+Shift+Alt+J     { move-workspace-to-monitor-down; }
+    Super+Shift+Alt+K     { move-workspace-to-monitor-up; }
+    Super+Shift+Alt+L     { move-workspace-to-monitor-right; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+    // Mod+Ctrl+1 { move-window-to-workspace 1; }
+    // Mod+Tab { focus-workspace-previous; }
+
+    // --- Scroll Wheel ---
+    Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+
+    Mod+WheelScrollRight      { focus-column-right; }
+    Mod+WheelScrollLeft       { focus-column-left; }
+    Mod+Ctrl+WheelScrollRight { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft  { move-column-left; }
+
+    Mod+Shift+WheelScrollDown      { focus-column-right; }
+    Mod+Shift+WheelScrollUp        { focus-column-left; }
+    Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
+
+    // Mod+TouchpadScrollDown { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+"; }
+    // Mod+TouchpadScrollUp   { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-"; }
+
+    // --- Column & Window Sizing / Modes ---
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Comma  { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+Ctrl+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+M { maximize-window-to-edges; }
+    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+C { center-column; }
+    Mod+Ctrl+C { center-visible-columns; }
+
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+W { toggle-column-tabbed-display; }
+
+    // Layout switch defaults:
+    // Mod+Space       { switch-layout "next"; }
+    // Mod+Shift+Space { switch-layout "prev"; }
+    // Alt+Shift {
+    //     release { switch-layout "next"; }
+    // }
+
+    // --- Screenshots & Screencast ---
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    Super+Alt+M { set-dynamic-cast-monitor; }
+    Super+Alt+W { set-dynamic-cast-window; }
+    Super+Alt+C { clear-dynamic-cast-target; }
+
+    // --- Panel Focus ---
+    // (Default lines - tomar Niri version e support kore na tai comment out kora holo)
+    // Ctrl+Alt+Tab { focus-panel-next; }
+    // Ctrl+Alt+Shift+Tab { focus-panel-previous; }
+}
+
+
