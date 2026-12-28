@@ -1,0 +1,119 @@
+configuration {
+    modi: "drun";
+    show-icons: true;
+    icon-theme: "Papirus";
+    terminal: "kitty";
+    drun-display-format: "{icon} {name}";
+    disable-history: false;
+    hide-scrollbar: true;
+    display-drun: "Apps";
+    sidebar-mode: true;
+    /* Category diye search kora jabe (e.g. type "game", "dev", "network") */
+    drun-match-fields: "name,generic,exec,categories,keywords";
+}
+
+@theme "/dev/null"
+
+* {
+    bg-col:  #11111b;
+    bg-col-light: #1e1e2e;
+    border-col: #94e2d5;
+    selected-col: #94e2d5;
+    teal: #94e2d5;
+    fg-col: #cdd6f4;
+    fg-col-dark: #11111b;
+    grey: #6c7086;
+
+    width: 650;
+    font: "Noto Sans 12";
+}
+
+window {
+    height: 450px;
+    border: 2px;
+    border-color: @border-col;
+    border-radius: 12px;
+    background-color: @bg-col;
+}
+
+mainbox {
+    background-color: @bg-col;
+    children: [inputbar, listview, mode-switcher];
+}
+
+inputbar {
+    children: [prompt, entry];
+    background-color: @bg-col-light;
+    border-radius: 8px;
+    padding: 4px;
+    margin: 14px 14px 8px 14px;
+}
+
+prompt {
+    background-color: @teal;
+    padding: 6px 12px;
+    text-color: @fg-col-dark;
+    border-radius: 6px;
+    margin: 4px;
+}
+
+entry {
+    padding: 8px;
+    margin: 4px;
+    text-color: @fg-col;
+    background-color: transparent;
+    placeholder: "Search apps or categories...";
+    placeholder-color: @grey;
+}
+
+listview {
+    border: 0px;
+    padding: 6px 14px;
+    margin: 4px 0px;
+    columns: 2;
+    lines: 6;
+    background-color: @bg-col;
+}
+
+element {
+    padding: 8px;
+    border-radius: 8px;
+    background-color: @bg-col;
+    text-color: @fg-col;
+}
+
+element-icon {
+    size: 28px;
+    margin: 0px 8px 0px 0px;
+    background-color: transparent;
+}
+
+element-text {
+    vertical-align: 0.5;
+    background-color: transparent;
+    text-color: inherit;
+}
+
+element selected {
+    background-color: @selected-col;
+    text-color: @fg-col-dark;
+}
+
+mode-switcher {
+    spacing: 8px;
+    margin: 0px 14px 14px 14px;
+    background-color: @bg-col;
+}
+
+button {
+    padding: 8px;
+    background-color: @bg-col-light;
+    text-color: @fg-col;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button selected {
+    background-color: @teal;
+    text-color: @fg-col-dark;
+}
