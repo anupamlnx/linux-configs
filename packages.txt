@@ -1,0 +1,28 @@
+Core Apps & Utilities
+
+    gnome-keyring — Password o login save korar jonno (VS Code/Zed keyring fix)
+
+    nautilus — GNOME Files (file manager)
+
+    rofi — App launcher (Catppuccin Mocha + Teal accent theme shoho)
+
+    libsecret — Keyring communication-er jonno (jodi missing thake)
+
+    polkit-gnome / lxqt-policykit — GUI password prompt-er jonno (optional)
+
+Qt Dark Mode & Wayland Support (Dolphin o onno Qt apps-er jonno)
+
+    qt5ct — Qt5 apps dark theme config tool
+
+    qt6ct — Qt6 apps dark theme config tool (Dolphin dark korar jonno)
+
+    qt5-qtwayland — Qt5 Wayland support
+
+    qt6-qtwayland — Qt6 Wayland support
+
+    kvantum — Custom Qt theme engine (optional, jodi pore Catppuccin Mocha Qt theme dite chao)
+
+
+
+For fedora  -------- 
+sudo dnf install gnome-keyring nautilus rofi libsecret qt5ct qt6ct qt5-qtwayland qt6-qtwayland git gh
